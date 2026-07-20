@@ -65,10 +65,10 @@ $(function () {
     return Math.round(value) + "°" + state.unit;
   }
 
-  function formatUpdatedAt(isoString) {
-    var d = new Date(isoString);
+  function formatUpdatedAt() {
+    var d = new Date();
     var pad = function (n) { return n < 10 ? "0" + n : n; };
-    return "Aggiornato alle " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    return "Aggiornato alle " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
   }
 
   function renderCurrent(data) {
@@ -82,7 +82,7 @@ $(function () {
     $("#humidity").text(Math.round(current.relative_humidity_2m) + "%");
     $("#wind").text(Math.round(current.wind_speed_10m) + " km/h");
     $("#precipitation").text(current.precipitation.toFixed(1) + " mm");
-    $("#updated-at").text(formatUpdatedAt(current.time));
+    $("#updated-at").text(formatUpdatedAt());
   }
 
   function renderForecast(data) {
