@@ -194,4 +194,8 @@ $(function () {
   });
 
   fetchWeather();
+
+  // Aggiornamento automatico ogni 5 minuti (in linea con la frequenza di
+  // aggiornamento dei dati sorgente di Open-Meteo)
+  setInterval(fetchWeather, 5 * 60 * 1000);
 });
