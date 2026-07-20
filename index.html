@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard - Lodi, Italia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="logo">🌤️ Weather Lodi</h1>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active">Dashboard</a>
+        <a href="settings.html" class="nav-link">Impostazioni</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="current-weather" id="current-weather">
+      <div class="current-weather-top">
+        <div>
+          <p class="location">Lodi, Italia</p>
+          <p class="updated-at" id="updated-at">Caricamento dati in corso...</p>
+        </div>
+        <button id="refresh-btn" class="icon-btn" title="Aggiorna dati" aria-label="Aggiorna dati">⟳</button>
+      </div>
+
+      <div class="current-weather-main">
+        <div class="current-icon" id="current-icon">⏳</div>
+        <div class="current-temp-block">
+          <span class="current-temp" id="current-temp">--</span>
+          <span class="unit-toggle">
+            <button class="unit-btn active" id="unit-c" type="button">°C</button>
+            <span class="unit-sep">/</span>
+            <button class="unit-btn" id="unit-f" type="button">°F</button>
+          </span>
+        </div>
+      </div>
+      <p class="current-desc" id="current-desc">--</p>
+
+      <div class="current-details" id="current-details">
+        <div class="detail-item">
+          <span class="detail-label">Percepita</span>
+          <span class="detail-value" id="feels-like">--</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Umidità</span>
+          <span class="detail-value" id="humidity">--</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Vento</span>
+          <span class="detail-value" id="wind">--</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Precipitazioni</span>
+          <span class="detail-value" id="precipitation">--</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="forecast-section">
+      <h2 class="section-title">Previsioni prossimi giorni</h2>
+      <p class="section-hint">Tocca una card per i dettagli</p>
+      <div class="forecast-grid" id="forecast-grid">
+        <!-- Le card del forecast vengono generate via JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Dati meteo forniti da <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
